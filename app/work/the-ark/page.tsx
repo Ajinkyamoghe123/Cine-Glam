@@ -1,38 +1,18 @@
 import type { Metadata } from "next";
 import { ArrowLink } from "../../../components/arrow-link";
-import { CaseStudyHeader } from "../../../components/case-study-header";
-import { CaseStudySections } from "../../../components/case-study-sections";
-import { arkCaseStudy } from "../../../lib/content";
 
 export const metadata: Metadata = {
   title: "The Ark",
-  description: "How CineGlam Media built a warmer, more memorable digital story for The Ark hospitality brand.",
+  description: "This case study is not currently published. Explore our other portfolio projects.",
+  robots: { index: false, follow: true },
 };
 
 export default function TheArkCaseStudyPage() {
   return (
-    <div className="case-study-page">
-      <CaseStudyHeader
-        title={arkCaseStudy.title}
-        metadata={arkCaseStudy.metadata}
-        image={arkCaseStudy.heroImage}
-        summary={arkCaseStudy.summary}
-      />
-      <section className="case-study-results" aria-label="The Ark results">
-        {arkCaseStudy.results.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}
-      </section>
-      <CaseStudySections sections={arkCaseStudy.sections} />
-      <section className="case-study-gallery" aria-label="The Ark project gallery">
-        {[arkCaseStudy.heroImage, "/ark/gallery-01.jpg", "/ark/gallery-02.jpg", "/ark/gallery-03.jpg"].map((image, index) => <div className={`gallery-image gallery-image--${index + 1}`} style={{ backgroundImage: `url(${image})` }} key={image} />)}
-      </section>
-      <section className="contact-band case-study-cta">
-        <div>
-          <p className="eyebrow eyebrow--light">More work / Start a project</p>
-          <h2>Have a brand to build?</h2>
-          <p>Let&apos;s create something together.</p>
-        </div>
-        <ArrowLink href="/contact" variant="light">Start a project</ArrowLink>
-      </section>
+    <div className="inner-page">
+      <h1>The Ark</h1>
+      <p>This case study is not currently published.</p>
+      <ArrowLink href="/work">Explore our work</ArrowLink>
     </div>
   );
 }

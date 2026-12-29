@@ -1,25 +1,43 @@
 import type { Metadata } from "next";
+import { ArrowLink } from "../../components/arrow-link";
 import { SectionIntro } from "../../components/section-intro";
+import { sitePath } from "../../lib/site";
+import { founders, leadership } from "../../lib/agency";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "The people and point of view behind CineGlam Media.",
+  description: "Meet the leadership functions and capabilities of CineGlam Media, a 360° brand and marketing partner.",
 };
-
-const roles = [
-  { title: "Creative & Production", body: "The people, pictures and production craft that turn a good idea into something you can feel.", image: "/site/about-creative.jpg" },
-  { title: "Digital Marketing & Branding", body: "The strategy, language and distribution that help the work find the right people at the right time.", image: "/services/digital-marketing.jpg" },
-];
 
 export default function AboutPage() {
   return (
     <div className="inner-page">
-      <SectionIntro eyebrow="About CineGlam Media" title="We&apos;re not just a production house." body="We bring strategy, branding, content, production and digital growth under one roof, because the strongest work usually needs more than one kind of thinking." />
-      <section className="about-statement"><p>One studio. Two roles. One connected way of working.</p></section>
-      <section className="role-grid" aria-label="CineGlam Media roles">
-        {roles.map((role, index) => <article className="role-card" key={role.title}><div className="role-card__image" style={{ backgroundImage: `url(${role.image})` }} /><div className="role-card__body"><span className="eyebrow">0{index + 1} / CineGlam Media</span><h2>{role.title}</h2><p>{role.body}</p></div></article>)}
+      <SectionIntro eyebrow="About CineGlam Media" title="Your marketing partner, not just a production house." body="We bring brand building, creative production, digital growth and influencer marketing together so businesses can work with one connected agency." />
+      <section className="about-statement"><p>We build brands. We create experiences. We drive growth.</p></section>
+      {founders.length > 0 && <section className="agency-founders" aria-labelledby="founders-title">
+        <h2 id="founders-title">Our founders</h2>
+        <div className="role-grid">
+          {founders.map((founder) => <article className="role-card" key={founder.name}>
+            {founder.image && <img className="role-card__portrait" src={sitePath(founder.image)} alt={founder.name} />}
+            <div className="role-card__body"><h3>{founder.name}</h3><p>{founder.role}</p>{founder.bio && <p>{founder.bio}</p>}</div>
+          </article>)}
+        </div>
+      </section>}
+      <section aria-labelledby="leadership-title" className="agency-leadership">
+        <h2 id="leadership-title">Leadership &amp; responsibilities</h2>
+        <div className="role-grid role-grid--leadership">
+          {leadership.map((role) => <article className="role-card" key={role.title}>
+            {role.image && <img className="role-card__portrait" src={sitePath(role.image)} alt={role.name ?? role.title} />}
+            <div className="role-card__body">
+              <h3>{role.title}</h3>
+              {role.name && <p><strong>{role.name}</strong></p>}
+              <p>{role.body}</p>
+            </div>
+          </article>)}
+        </div>
       </section>
-      <section className="about-copy"><p className="eyebrow">The people behind the work</p><h2>Good work is a team sport.</h2><p>We keep the room small enough for ideas to stay clear and broad enough for a project to move from a first thought to a finished system without losing its pulse.</p></section>
+      <section className="about-copy"><p className="eyebrow">Our approach</p><h2>One direction. Connected execution.</h2><p>Strategy, production and distribution should work toward the same business objectives. We coordinate each part of the project so your brand stays consistent from planning to delivery.</p></section>
+      <ArrowLink href="/contact">Let&apos;s Build Your Brand</ArrowLink>
     </div>
   );
 }

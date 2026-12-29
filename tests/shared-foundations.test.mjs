@@ -2,16 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-test("shared content preserves the six proposal service verticals", async () => {
+test("shared content preserves the eight agency service pillars", async () => {
   const content = await readFile(new URL("../lib/content.ts", import.meta.url), "utf8");
 
   for (const service of [
-    "Digital Marketing & Social Media",
-    "Content Creation",
-    "Professional Production",
-    "CineGlam Media Studio",
-    "Podcast Production",
-    "Creator & Influencer Content",
+    "Branding & Creative Design",
+    "Digital Marketing & Advertising",
+    "Social Media Management",
+    "Influencer & Talent Management",
+    "Photography & Video Production",
+    "Website & Digital Presence",
+    "PR & Brand Communication",
+    "Strategy & Management",
   ]) {
     assert.match(content, new RegExp(service.replace(/[&]/g, "\\&"), "i"));
   }

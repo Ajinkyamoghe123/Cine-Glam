@@ -47,7 +47,7 @@ export function SiteHeader({ activePath }: { activePath?: string }) {
         ))}
       </nav>
       <a className="button button--ink header-cta" href={sitePath("/contact")}>
-        Start a Project <span aria-hidden="true">→</span>
+        Let&apos;s Build Your Brand <span aria-hidden="true">→</span>
       </a>
       <button
         className="menu-toggle"
@@ -76,7 +76,7 @@ export function SiteHeader({ activePath }: { activePath?: string }) {
           ))}
         </nav>
         <a className="button button--ink mobile-menu__cta" href={sitePath("/contact")} onClick={() => setMenuOpen(false)}>
-          Start a Project <span aria-hidden="true">↗</span>
+          Let&apos;s Build Your Brand <span aria-hidden="true">↗</span>
         </a>
       </div>
     </header>

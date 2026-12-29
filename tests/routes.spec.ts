@@ -1,9 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  { path: "/services", heading: /from idea to impact/i, title: /services/i },
-  { path: "/work", heading: /stories we've brought to life/i, title: /work/i },
-  { path: "/work/the-ark", heading: /the ark/i, title: /the ark/i },
+  { path: "/services", heading: /complete marketing, built around your business/i, title: /services/i },
+  { path: "/work", heading: /work that brings brands to life/i, title: /work/i },
   { path: "/work/shri-mangal-bhog", heading: /shri mangal bhog/i, title: /shri mangal bhog/i },
 ] as const;
 
@@ -12,11 +11,14 @@ for (const route of routes) {
     await page.goto(route.path);
     await expect(page).toHaveTitle(route.title);
     await expect(page.getByRole("heading", { name: route.heading }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: /start a project/i }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /let.s build your brand/i }).first()).toBeVisible();
   });
 }
 
 test("portfolio cards show a poster before loading each embedded film", async ({ page }) => {
+  // Verify the lazy-player contract, independent of Google Drive's availability.
+  await page.route("https://drive.google.com/thumbnail?**", route => route.fulfill({ path: "public/work/food-shri-mangal-bhog.jpg", contentType: "image/jpeg" }));
+  await page.route("https://drive.google.com/file/d/**/preview", route => route.fulfill({ body: "<html><body>Film preview</body></html>", contentType: "text/html" }));
   await page.goto("/work");
   const project = page.getByRole("link", { name: /shri mangal bhog/i });
   await expect(project).toHaveAttribute("href", "/work/shri-mangal-bhog");
@@ -50,4 +52,27 @@ test("business education project shows five locally hosted frames", async ({ pag
   await expect(page.locator(".project-gallery-item img")).toHaveCount(5);
   await expect(page.locator(".project-gallery-item img").first()).toHaveAttribute("src", /business-education-01\.jpg/);
   await expect(page.locator(".project-gallery-item img").last()).toHaveAttribute("src", /business-education-05\.jpg/);
+});
+
+
+test("case-study page exposes all five business story sections without fabricated metrics", async ({ page }) => {
+  await page.goto("/work/shri-mangal-bhog");
+  const story = page.locator(".project-story");
+  for (const label of ["Client", "Challenge / creative objective", "Our strategy / creative approach", "Services delivered", "Final outcome"]) {
+    await expect(story.getByText(label, { exact: true })).toBeVisible();
+  }
+  await expect(story.getByText(/client-approved business impact metrics have not been provided/i)).toBeVisible();
+});
+
+test("unverified legacy case study is no longer public", async ({ page }) => {
+  await page.goto("/work/the-ark");
+  await expect(page.getByText(/this case study is not currently published/i)).toBeVisible();
+  await expect(page.getByText(/320%|150%|4.8x/)).toHaveCount(0);
+});
+
+test("all eight service pillars are accessible and lead to a preselected enquiry", async ({ page }) => {
+  await page.goto("/services");
+  await expect(page.locator(".service-detail")).toHaveCount(8);
+  await page.locator("#production").getByRole("link", { name: /discuss this service/i }).click();
+  await expect(page.getByRole("checkbox", { name: "Photography & Video Production" })).toBeChecked();
 });
