@@ -1,7 +1,6 @@
 import { ClientCredibility } from "../components/client-credibility";
 import { ArrowLink } from "../components/arrow-link";
 import { HeroShowreel } from "../components/hero-showreel";
-import { MotionEnhancer } from "../components/motion-enhancer";
 import { ProcessRail } from "../components/process-rail";
 import { SectionIntro } from "../components/section-intro";
 import { ServiceStrip } from "../components/service-strip";
@@ -13,7 +12,6 @@ const marqueeItems = ["Brand strategy", "Social media", "Paid campaigns", "Conte
 export default function HomePage() {
   return (
     <div className="site-shell">
-      <MotionEnhancer />
       <HeroShowreel />
       <div className="agency-marquee" aria-label="Brand strategy, social media, paid campaigns, content production, and growth">
         <div className="agency-marquee__track" aria-hidden="true">
