@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ProcessRail } from "../../components/process-rail";
-import { processStages } from "../../lib/content";
+import { ProcessExperience } from "../../components/process-experience";
 
 export const metadata: Metadata = {
   title: "Our Process",
@@ -21,27 +20,7 @@ export default function ProcessPage() {
         <span className="process-hero__index" aria-hidden="true">CINÉGLAM / OUR APPROACH</span>
       </section>
 
-      <section className="process-overview" id="the-process">
-        <div className="process-overview__heading">
-          <p className="eyebrow">The process</p>
-          <h2>From “what if?”<br />to “look what happened.”</h2>
-          <p>Five connected steps. One team alongside you at every stage.</p>
-        </div>
-        <ProcessRail />
-      </section>
-
-      <section className="process-detail-list" aria-label="What happens at each stage">
-        {processStages.map((stage, index) => (
-          <article className="process-detail-card" key={stage.number}>
-            <span className="process-detail-card__number">{stage.number}<i> / 05</i></span>
-            <div className="process-detail-card__main">
-              <p className="eyebrow">{["Get clear", "Find your place", "Bring it to life", "Make it move", "Keep getting better"][index]}</p>
-              <h2>{stage.title}<span aria-hidden="true">↗</span></h2>
-            </div>
-            <p className="process-detail-card__description">{stage.description}</p>
-          </article>
-        ))}
-      </section>
+      <div id="the-process"><ProcessExperience /></div>
 
       <section className="process-cta">
         <p className="eyebrow eyebrow--light">Your next move</p>
