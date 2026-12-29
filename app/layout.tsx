@@ -6,11 +6,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "CineGlam Media | We create. We capture. We grow.",
+    default: "CineGlam Media | 360° Brand & Marketing Partner",
     template: "%s | CineGlam Media",
   },
   description:
-    "A creative, content, production and digital growth studio built around one connected ecosystem.",
+    "CineGlam Media is a 360° marketing agency for branding, creative production, digital growth and influencer marketing.",
   icons: {
     icon: sitePath("/favicon.svg"),
   },

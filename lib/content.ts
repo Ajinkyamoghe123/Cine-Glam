@@ -1,6 +1,7 @@
 export type Service = {
   number: string;
   title: string;
+  slug: string;
   shortTitle: string;
   eyebrow: string;
   description: string;
@@ -37,12 +38,6 @@ export type ProcessStage = {
   description: string;
 };
 
-export type Testimonial = {
-  quote: string;
-  name: string;
-  company: string;
-};
-
 export type CaseStudySection = {
   number: string;
   title: string;
@@ -51,58 +46,52 @@ export type CaseStudySection = {
 
 export const services: readonly Service[] = [
   {
-    number: "01",
-    title: "Digital Marketing & Social Media",
-    shortTitle: "Digital Marketing",
-    eyebrow: "Digital Growth",
-    description: "A point of view, carried consistently from first post to last click.",
-    capabilities: ["Social Media Management", "Content Strategy", "Meta Ads", "Google Ads", "Analytics & Reporting", "SEO", "Brand Growth"],
+    number: "01", slug: "branding", title: "Branding & Creative Design", shortTitle: "Branding & Creative Design",
+    eyebrow: "Brand building", description: "Build a distinctive identity that helps customers recognise, understand and remember your business.",
+    capabilities: ["Brand strategy", "Visual identity", "Logo & design systems", "Campaign creative", "Packaging & collateral"],
+    image: "/site/about-creative.jpg",
+  },
+  {
+    number: "02", slug: "digital-marketing", title: "Digital Marketing & Advertising", shortTitle: "Digital Marketing & Advertising",
+    eyebrow: "Digital growth", description: "Reach the right audiences, generate qualified enquiries and make marketing decisions based on performance.",
+    capabilities: ["Meta Ads", "Google Ads", "Campaign planning", "Lead generation", "SEO", "Analytics & reporting"],
     image: "/services/digital-marketing.jpg",
   },
   {
-    number: "02",
-    title: "Content Creation",
-    shortTitle: "Content Creation",
-    eyebrow: "Content",
-    description: "Reels, campaigns, interviews and everyday brand language with a pulse.",
-    capabilities: ["Reels", "Product Content", "Food & Lifestyle", "UGC", "Interviews", "BTS", "Creative Direction"],
+    number: "03", slug: "social-media", title: "Social Media Management", shortTitle: "Social Media Management",
+    eyebrow: "Community & visibility", description: "Turn inconsistent posting into a recognisable, consistent brand presence that builds a relationship with your audience.",
+    capabilities: ["Content strategy", "Social media calendars", "Reels & posts", "Community management", "Performance reporting"],
     image: "/services/content-creation.jpg",
   },
   {
-    number: "03",
-    title: "Professional Production",
-    shortTitle: "Production",
-    eyebrow: "Production",
-    description: "Films that make the brand feel clear, considered and alive.",
-    capabilities: ["Advertisement Films", "Brand Films", "Corporate Films", "Music Videos", "Fashion Films", "Cinematography", "Photography"],
+    number: "04", slug: "influencer", title: "Influencer & Talent Management", shortTitle: "Influencer & Talent Management",
+    eyebrow: "Influencer marketing", description: "Connect your business with the right creators to reach relevant communities through credible, brand-aligned content.",
+    capabilities: ["Creator discovery", "Influencer campaigns", "Talent coordination", "Content briefs", "Campaign tracking"],
+    image: "/services/creator.jpg",
+  },
+  {
+    number: "05", slug: "production", title: "Photography & Video Production", shortTitle: "Photography & Video Production",
+    eyebrow: "Creative production", description: "Create high-quality visual assets that communicate your brand across advertising, e-commerce, social media and beyond.",
+    capabilities: ["Brand & ad films", "Product & fashion photography", "Reels & interviews", "Studio rentals", "Podcast production", "Audio, lighting & editing", "Green-screen production"],
     image: "/services/production.jpg",
   },
   {
-    number: "04",
-    title: "CineGlam Media Studio",
-    shortTitle: "Studio & Services",
-    eyebrow: "Studio",
-    description: "A flexible space for product, fashion, creator, podcast and green-screen work.",
-    capabilities: ["Product Setup", "Fashion Setup", "Creator Setup", "Reels Setup", "Podcast Setup", "Green Screen", "Hourly Rentals"],
-    image: "/services/studio.jpg",
+    number: "06", slug: "website", title: "Website & Digital Presence", shortTitle: "Website & Digital Presence",
+    eyebrow: "Digital experience", description: "Give customers a clear, credible place to discover your business and take the next step.",
+    capabilities: ["Website strategy", "Website design & development", "Landing pages", "Conversion-focused journeys", "Digital presence"],
+    image: "/services/digital-marketing.jpg",
   },
   {
-    number: "05",
-    title: "Podcast Production",
-    shortTitle: "Podcast Production",
-    eyebrow: "Podcast",
-    description: "Good sound, thoughtful light and a finished edit people want to return to.",
-    capabilities: ["Multi-camera Setup", "Audio", "Lighting", "Recording", "Editing", "Shorts", "Thumbnails"],
-    image: "/services/podcast.jpg",
+    number: "07", slug: "pr", title: "PR & Brand Communication", shortTitle: "PR & Brand Communication",
+    eyebrow: "Brand reputation", description: "Make your brand's story clear and consistent across the conversations that shape its reputation.",
+    capabilities: ["Brand messaging", "PR strategy", "Media communication", "Campaign storytelling", "Launch communication"],
+    image: "/services/content-creation.jpg",
   },
   {
-    number: "06",
-    title: "Creator & Influencer Content",
-    shortTitle: "Creator Content",
-    eyebrow: "Creator Content",
-    description: "Content that keeps the person in the frame and the idea moving.",
-    capabilities: ["Creator Shoots", "Reels", "Photography", "Editing", "Podcast Production"],
-    image: "/services/creator.jpg",
+    number: "08", slug: "strategy", title: "Strategy & Management", shortTitle: "Strategy & Management",
+    eyebrow: "Business direction", description: "Connect marketing activity to business priorities through a clear roadmap, coordinated execution and regular review.",
+    capabilities: ["Marketing strategy", "Brand positioning", "Research & planning", "Campaign management", "Performance review"],
+    image: "/site/about-creative.jpg",
   },
 ];
 
@@ -367,42 +356,3 @@ export const processStages: readonly ProcessStage[] = [
   { number: "06", title: "Marketing", description: "Put the work in front of the right eyes." },
   { number: "07", title: "Growth", description: "Keep learning from what the audience does." },
 ];
-
-export const testimonials: readonly Testimonial[] = [
-  {
-    quote: "They understood the mood before we had the words for it.",
-    name: "Priya Mehta",
-    company: "The Ark",
-  },
-  {
-    quote: "The work looked beautiful, but it also gave the team a system they could keep using.",
-    name: "Rhea Kapoor",
-    company: "Aurelia Jewellery",
-  },
-  {
-    quote: "Fast when it needed to be, considered when it mattered.",
-    name: "Arjun Singh",
-    company: "Brew & Beans",
-  },
-];
-
-export const arkCaseStudy = {
-  title: "The Ark",
-  metadata: ["Hospitality", "Social Media", "Content Production"],
-  heroImage: "/ark/hero.jpg",
-  summary: "A hospitality brand with a beautiful room, a quiet confidence and a story that needed more room to breathe.",
-  results: [
-    ["+320%", "Instagram reach"],
-    ["+150%", "Profile visits"],
-    ["4.8x", "Increase in enquiries"],
-  ],
-  sections: [
-    { number: "01", title: "The Challenge", body: "The Ark had the setting and the service, but its online presence felt like a list of amenities. The opportunity was to make the feeling of being there impossible to miss." },
-    { number: "02", title: "Our Strategy", body: "We built the story around atmosphere first: the morning light, the table arriving, the details guests remember and the people who make the room work." },
-    { number: "03", title: "Branding", body: "A quieter visual language gave the hospitality brand confidence. Warm neutrals, close crops and a little more negative space let the details hold attention." },
-    { number: "04", title: "Content", body: "We created a monthly rhythm of hero imagery, short reels, menu moments, team stories and guest-facing details that could work together or alone." },
-    { number: "05", title: "Digital Marketing", body: "Content and distribution worked as one system, with campaigns built around the moments people were already looking for: dinners, stays, celebrations and weekends away." },
-    { number: "06", title: "Results", body: "The work gave the team a more consistent presence and made the path from discovering The Ark to enquiring feel much shorter." },
-    { number: "07", title: "The Work", body: "A considered visual system that gave the brand enough room to be warm, specific and remembered." },
-  ] as readonly CaseStudySection[],
-};

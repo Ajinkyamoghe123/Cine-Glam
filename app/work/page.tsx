@@ -13,13 +13,13 @@ export default function WorkPage() {
   return (
     <div className="inner-page inner-page--dark">
       <SectionIntro
-        eyebrow="Our work"
-        title="Stories We've Brought to Life."
-        body="A portfolio of considered work across content, campaigns, photography and production."
+        eyebrow="Case studies"
+        title="Work that brings brands to life."
+        body="Explore the client, creative objective, approach and deliverables behind our selected projects."
       />
       <div className="work-page-heading">
         <span>Portfolio / {projects.length} projects</span>
-        <ArrowLink href="/contact" variant="light">Start a project</ArrowLink>
+        <ArrowLink href="/contact" variant="light">Let&apos;s Build Your Brand</ArrowLink>
       </div>
       <WorkGrid projects={projects} showFilters />
     </div>

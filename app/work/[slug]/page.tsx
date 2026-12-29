@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLink } from "../../../components/arrow-link";
 import { LazyFilmPlayer } from "../../../components/lazy-film-player";
+import { projectStories } from "../../../lib/project-stories";
 import { projects } from "../../../lib/content";
 import { sitePath } from "../../../lib/site";
 
@@ -30,6 +31,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const videos = project?.videos ?? (project?.embedUrl ? [{ label: project.sourceLabel ?? "Selected film", embedUrl: project.embedUrl }] : []);
 
   if (!project) notFound();
+  const story = projectStories[project.slug];
 
   return (
     <div className="project-page">
@@ -55,12 +57,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="project-page__intro">
-        <div>
-          <p className="eyebrow">The work</p>
-          <h2>Made for the frame, built for the feed.</h2>
+      <section className="project-story" aria-labelledby="project-story-title">
+        <div className="project-story__heading">
+          <p className="eyebrow">Case study</p>
+          <h2 id="project-story-title">The business behind the work.</h2>
+          <p>The creative objective and approach below describe the portfolio work, rather than a confirmed client brief.</p>
         </div>
-        <p>{project.summary} We shaped the visual language around the real character of the project, so the work can move naturally between campaign, social and the moments in between.</p>
+        <dl className="project-story__grid">
+          <div><dt>Client</dt><dd>{project.client}</dd></div>
+          <div><dt>Challenge / creative objective</dt><dd>{story?.challenge ?? project.summary}</dd></div>
+          <div><dt>Our strategy / creative approach</dt><dd>{story?.strategy ?? project.summary}</dd></div>
+          <div><dt>Services delivered</dt><dd><ul>{(story?.services ?? project.categories).map((service) => <li key={service}>{service}</li>)}</ul></dd></div>
+          <div className="project-story__outcome"><dt>Final outcome</dt><dd>{story?.approvedOutcome ?? `The portfolio includes ${[videos.length ? `${videos.length} ${videos.length === 1 ? "film" : "films"}` : "", galleryImages.length ? `${galleryImages.length} selected ${galleryImages.length === 1 ? "image" : "images"}` : ""].filter(Boolean).join(" and ")}. Client-approved business impact metrics have not been provided.`}</dd></div>
+        </dl>
       </section>
 
       {videos.length > 0 ? (
@@ -116,7 +125,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <section className="project-page__details" aria-label="Project details">
         <div><span>Client</span><strong>{project.client}</strong></div>
         <div><span>Focus</span><strong>{project.categories.join(" / ")}</strong></div>
-        <div><span>Next</span><ArrowLink href="/contact">Start a project</ArrowLink></div>
+        <div><span>Next</span><ArrowLink href="/contact">Let&apos;s Build Your Brand</ArrowLink></div>
       </section>
     </div>
   );
