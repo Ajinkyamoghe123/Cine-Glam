@@ -95,7 +95,7 @@ export default function HomePage() {
           <h2 id="contact-title">Let’s build what’s next for your brand.</h2>
           <p>Share where you want to take your business. We’ll bring the strategy, creative and marketing to move it forward.</p>
         </div>
-        <ArrowLink href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand" variant="light">Let&apos;s Build Your Brand</ArrowLink>
+        <ArrowLink href="/contact" variant="light">Let&apos;s Build Your Brand</ArrowLink>
       </section>
     </div>
   );
