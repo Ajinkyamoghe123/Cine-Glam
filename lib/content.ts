@@ -348,11 +348,9 @@ export const industries: readonly Industry[] = [
 ];
 
 export const processStages: readonly ProcessStage[] = [
-  { number: "01", title: "Strategy", description: "Find the sharpest version of the idea." },
-  { number: "02", title: "Branding", description: "Give the idea a world people recognize." },
-  { number: "03", title: "Content", description: "Make the story easy to enter and share." },
-  { number: "04", title: "Production", description: "Put craft, people and light behind it." },
-  { number: "05", title: "Editing", description: "Shape the pace until it feels inevitable." },
-  { number: "06", title: "Marketing", description: "Put the work in front of the right eyes." },
-  { number: "07", title: "Growth", description: "Keep learning from what the audience does." },
+  { number: "01", title: "Understand", description: "Get clear on your audience, goals and the opportunity in front of you." },
+  { number: "02", title: "Position", description: "Shape a distinctive brand, offer and point of view people can remember." },
+  { number: "03", title: "Create", description: "Build the identity, content, photography and video your brand needs." },
+  { number: "04", title: "Activate", description: "Connect social, creators and paid campaigns to reach the right people." },
+  { number: "05", title: "Improve", description: "Learn from performance and use it to make the next move stronger." },
 ];

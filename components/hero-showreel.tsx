@@ -1,22 +1,68 @@
 import { sitePath } from "../lib/site";
 
-export function HeroShowreel({ showreelImage }: { showreelImage: string }) {
+const workImages = [
+  {
+    src: "/work/rivaazz-01.jpg",
+    alt: "Fashion campaign work for Rivaazz",
+    label: "Brand campaign / Fashion",
+    className: "agency-hero__photo--lead",
+  },
+  {
+    src: "/work/business-education-01.jpg",
+    alt: "Social video content created for an education series",
+    label: "Social content / Education",
+    className: "agency-hero__photo--social",
+  },
+  {
+    src: "/work/grah-shobha.jpg",
+    alt: "Home and lifestyle content for Grah Shobha",
+    label: "Brand content / Lifestyle",
+    className: "agency-hero__photo--lifestyle",
+  },
+];
+
+export function HeroShowreel() {
   return (
-    <section className="hero hero--agency" aria-labelledby="hero-title">
-      <img className="hero__media" src={sitePath(showreelImage)} alt="A film production clapperboard" width={2200} height={1467} fetchPriority="high" />
-      <div className="hero__veil" />
-      <div className="hero__content">
-        <p className="eyebrow eyebrow--light">360° Marketing · Branding · Creative · Production · Influencer Management</p>
-        <h1 id="hero-title">Your Complete 360° Brand &amp; Marketing Partner</h1>
-        <p className="hero__message">We build brands. We create experiences. We drive growth.</p>
-        <p className="hero__lede">One connected agency for brand strategy, creative production, digital growth and influencer marketing.</p>
-        <div className="hero__actions">
-          <a className="button button--light" href={sitePath("/contact")}>
-            Let&apos;s Build Your Brand <span aria-hidden="true">→</span>
+    <section className="hero agency-hero" aria-labelledby="hero-title">
+      <div className="agency-hero__copy">
+        <p className="eyebrow agency-hero__eyebrow">
+          Brand strategy <span>·</span> Social media <span>·</span> Paid campaigns <span>·</span> Production
+        </p>
+        <h1 id="hero-title">Everything your brand needs to <em>grow.</em></h1>
+        <p className="agency-hero__message">One connected team for strategy, marketing and creative.</p>
+        <p className="agency-hero__lede">
+          We help businesses build a clear brand, show up consistently, and reach the right people through social, advertising, photography and video.
+        </p>
+        <div className="hero__actions agency-hero__actions">
+          <a className="button button--ink" href={sitePath("/contact")}>
+            Let&apos;s Grow Your Brand <span aria-hidden="true">→</span>
           </a>
-          <a className="button button--outline-light" href={sitePath("/work")}>
-            Explore Our Work <span aria-hidden="true">↗</span>
+          <a className="button button--outline-ink" href={sitePath("/work")}>
+            See Our Work <span aria-hidden="true">↗</span>
           </a>
+        </div>
+        <div className="agency-hero__proofline" aria-label="CineGlam connects brand strategy, social content, advertising, and production">
+          <span>01 / Define</span>
+          <span>02 / Create</span>
+          <span>03 / Activate</span>
+          <span>04 / Grow</span>
+        </div>
+      </div>
+
+      <div className="agency-hero__visual" role="group" aria-label="A sample of CineGlam Media's brand, social, and lifestyle work">
+        {workImages.map((image, index) => (
+          <figure className={`agency-hero__photo ${image.className}`} key={image.src}>
+            <img src={sitePath(image.src)} alt={image.alt} width={1200} height={900} fetchPriority={index === 0 ? "high" : undefined} />
+            <figcaption><span>{String(index + 1).padStart(2, "0")}</span>{image.label}</figcaption>
+          </figure>
+        ))}
+        <div className="agency-hero__orbit" aria-hidden="true">
+          <span className="agency-hero__orbit-label">Strategy · Creative · Growth</span>
+          <span className="agency-hero__orbit-core">360°</span>
+        </div>
+        <div className="agency-hero__note">
+          <span className="eyebrow">One connected partner</span>
+          <strong>From brand thinking to the work people see.</strong>
         </div>
       </div>
     </section>
