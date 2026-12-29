@@ -26,7 +26,7 @@ export default function ServicesPage() {
           <h2>Have a growth goal in mind?</h2>
           <p>Tell us what you’re working towards. We’ll shape the right plan with you.</p>
         </div>
-        <ArrowLink href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand" variant="light">Let&apos;s Build Your Brand</ArrowLink>
+        <ArrowLink href="/contact" variant="light">Let&apos;s Build Your Brand</ArrowLink>
       </section>
       <section className="inner-industries">
         <SectionIntro as="h2" eyebrow="Industries we work with" title="Built for different worlds." body="The audience changes. The care does not." />
