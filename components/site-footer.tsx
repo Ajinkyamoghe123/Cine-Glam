@@ -3,15 +3,20 @@ import { sitePath } from "../lib/site";
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div>
+      <div className="site-footer__brand">
         <a className="wordmark" href={sitePath("/")}>CINEGLAM MEDIA</a>
-        <p>360° Marketing · Branding · Creative · Production · Influencer Management</p>
+        <p>One connected team for brand, creative and growth.</p>
       </div>
-      <div className="site-footer__links">
+      <nav className="site-footer__links" aria-label="Footer navigation">
+        <a href={sitePath("/work")}>Work</a>
+        <a href={sitePath("/services")}>Services</a>
+        <a href={sitePath("/process")}>Our process</a>
+        <a href={sitePath("/contact")}>Start a project ↗</a>
+      </nav>
+      <div className="site-footer__contact">
         <a href="mailto:ajinkyamoghe2@gmail.com">ajinkyamoghe2@gmail.com</a>
-        <a href={sitePath("/work")}>Explore our work</a>
+        <span className="site-footer__copyright">© 2026 CineGlam Media</span>
       </div>
-      <span className="site-footer__copyright">© 2026 CineGlam Media</span>
     </footer>
   );
 }
