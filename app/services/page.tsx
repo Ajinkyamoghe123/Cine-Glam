@@ -22,6 +22,7 @@ export default function ServicesPage() {
         </div>
         <div className="services-hero__visual" aria-label="Our connected services">
           <img src="/services/content-creation.jpg" alt="Creative content production in progress" />
+          <span className="services-hero__rec"><i /> ON SET / CINEGLAM</span>
           <div className="services-hero__sticker"><span>Good ideas</span><b>go<br />further.</b><i>strategy × creative × growth</i></div>
           <span className="services-hero__vertical">CINEGLAM / FULL-SERVICE CREATIVE</span>
         </div>
