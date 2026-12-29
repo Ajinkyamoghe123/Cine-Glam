@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
 import { ArrowLink } from "../../components/arrow-link";
-import { SectionIntro } from "../../components/section-intro";
 import { WorkGrid } from "../../components/work-grid";
 import { projects } from "../../lib/content";
+import { sitePath } from "../../lib/site";
 
 export const metadata: Metadata = {
-  title: "Work",
-  description: "Selected CineGlam Media work across hospitality, fashion, food, automotive, architecture and creator content.",
+  title: "Selected Work",
+  description: "Explore CineGlam Media's brand campaigns, photography, films, social content and creative work.",
 };
 
 export default function WorkPage() {
+  const featured = projects.find((project) => project.slug === "asankhrang-fashion") ?? projects[0];
+
   return (
-    <div className="inner-page inner-page--dark work-index-page">
-      <SectionIntro
-        eyebrow="Case studies"
-        title="Good work starts with a clear idea."
-        body="A closer look at the brands, ideas and creative we’ve helped bring into the world."
-      />
-      <div className="work-page-heading">
-        <span>Portfolio / {projects.length} projects</span>
-        <ArrowLink href="/contact" variant="light">Start a project</ArrowLink>
-      </div>
-      <WorkGrid projects={projects} showFilters />
+    <div className="work-index-page">
+      <header className="work-index-hero">
+        <div className="work-index-hero__topline"><span>Ideas made visible</span><span>Portfolio / 2026</span></div>
+        <div className="work-index-hero__intro">
+          <p className="eyebrow">Selected work <span>/ {projects.length} projects</span></p>
+          <h1>Different brands.<br /><em>Distinct points of view.</em></h1>
+          <div><p>A mix of strategy, content and production shaped around what each brand needs to say.</p><a className="button button--light" href="/contact">Have a project in mind? <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <a className="work-feature" href={sitePath(`/work/${featured.slug}`)}>
+          <img src={sitePath(featured.image)} alt={`${featured.title} featured project`} />
+          <span className="work-feature__veil" />
+          <span className="work-feature__label">Featured project / 01</span>
+          <span className="work-feature__details"><span><small>{featured.meta}</small><b>{featured.title}</b></span><i aria-hidden="true">↗</i></span>
+        </a>
+      </header>
+      <section className="work-index-list" aria-labelledby="all-work-title">
+        <div className="work-index-list__heading"><div><p className="eyebrow">The full collection</p><h2 id="all-work-title">Explore the work.</h2></div><span>Filter by craft, category or curiosity.</span></div>
+        <WorkGrid projects={projects} showFilters />
+      </section>
+      <section className="work-index-cta"><p className="eyebrow eyebrow--light">Have a good one in mind?</p><h2>Let’s make it<br /><em>happen.</em></h2><ArrowLink href="/contact" variant="light">Start a project</ArrowLink></section>
     </div>
   );
 }
