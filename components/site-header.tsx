@@ -8,7 +8,6 @@ const navItems = [
   ["Work", "/work"],
   ["Services", "/services"],
   ["Process", "/process"],
-  ["Contact", "/contact"],
 ] as const;
 
 export function SiteHeader({ activePath }: { activePath?: string }) {
@@ -44,7 +43,7 @@ export function SiteHeader({ activePath }: { activePath?: string }) {
           </a>
         ))}
       </nav>
-      <a className="button button--ink header-cta" href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand">
+      <a className="button button--ink header-cta" href={sitePath("/contact")}>
         Let&apos;s Build Your Brand <span aria-hidden="true">→</span>
       </a>
       <button
@@ -73,7 +72,7 @@ export function SiteHeader({ activePath }: { activePath?: string }) {
             </a>
           ))}
         </nav>
-        <a className="button button--ink mobile-menu__cta" href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand" onClick={() => setMenuOpen(false)}>
+        <a className="button button--ink mobile-menu__cta" href={sitePath("/contact")} onClick={() => setMenuOpen(false)}>
           Let&apos;s Build Your Brand <span aria-hidden="true">↗</span>
         </a>
       </div>
