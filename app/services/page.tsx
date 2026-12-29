@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowLink } from "../../components/arrow-link";
-import { SectionIntro } from "../../components/section-intro";
 import { ServiceDetailGrid } from "../../components/service-detail-grid";
+import { SectionIntro } from "../../components/section-intro";
 import { industries } from "../../lib/content";
 
 export const metadata: Metadata = {
@@ -13,12 +13,21 @@ export default function ServicesPage() {
   return (
     <div className="inner-page services-page">
       <div className="inner-page__topline"><span>What we do</span><span>Creative ecosystem</span></div>
-      <SectionIntro
-        eyebrow="Our services"
-        title="The right team for every stage of growth."
-        body="Start with what your business needs today. Bring strategy, content, campaigns and production together as you grow."
-        align="center"
-      />
+      <section className="services-hero">
+        <div className="services-hero__copy">
+          <p className="eyebrow">One connected growth team <span>/ WHAT WE DO</span></p>
+          <h1>Make your<br />next move <em>matter.</em></h1>
+          <p>From the first spark of an idea to the campaign that gets people talking, we bring the right people and skills around your brand.</p>
+          <a className="button button--ink" href="#service-menu">Explore what we do <span aria-hidden="true">↓</span></a>
+        </div>
+        <div className="services-hero__visual" aria-label="Our connected services">
+          <img src="/services/content-creation.jpg" alt="Creative content production in progress" />
+          <div className="services-hero__sticker"><span>Good ideas</span><b>go<br />further.</b><i>strategy × creative × growth</i></div>
+          <span className="services-hero__vertical">CINEGLAM / FULL-SERVICE CREATIVE</span>
+        </div>
+        <div className="services-hero__index">01 — 08 / OUR CAPABILITIES</div>
+      </section>
+      <div className="services-manifesto" id="service-menu"><span>ONE BRAND</span><b>×</b><span>EVERYTHING IT NEEDS</span><i>Scroll to explore ↓</i></div>
       <ServiceDetailGrid />
       <section className="custom-requirement">
         <div>
