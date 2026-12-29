@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="inner-page inner-page--dark">
+    <div className="inner-page inner-page--dark work-index-page">
       <SectionIntro
         eyebrow="Case studies"
         title="Good work starts with a clear idea."
