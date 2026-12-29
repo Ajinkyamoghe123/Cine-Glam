@@ -26,7 +26,7 @@ export default function ProcessPage() {
         <p className="eyebrow eyebrow--light">Your next move</p>
         <h2>Have a goal in mind?<br /><em>Let’s make a plan.</em></h2>
         <p>Tell us where you want to take your brand. We’ll figure out the first step together.</p>
-        <a className="button button--light" href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand">Let&apos;s Build Your Brand <span aria-hidden="true">↗</span></a>
+        <a className="button button--light" href="/contact">Let&apos;s Build Your Brand <span aria-hidden="true">↗</span></a>
       </section>
     </div>
   );
