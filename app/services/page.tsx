@@ -15,18 +15,18 @@ export default function ServicesPage() {
       <div className="inner-page__topline"><span>What we do</span><span>Creative ecosystem</span></div>
       <SectionIntro
         eyebrow="Our services"
-        title="Complete marketing, built around your business."
-        body="Eight connected service pillars to build your brand, reach the right audience and grow your business."
+        title="The right team for every stage of growth."
+        body="Start with what your business needs today. Bring strategy, content, campaigns and production together as you grow."
         align="center"
       />
       <ServiceDetailGrid />
       <section className="custom-requirement">
         <div>
           <p className="eyebrow eyebrow--light">Have something specific in mind?</p>
-          <h2>Have a custom requirement?</h2>
-          <p>Let&apos;s discuss your project and find the shape it needs.</p>
+          <h2>Have a growth goal in mind?</h2>
+          <p>Tell us what you’re working towards. We’ll shape the right plan with you.</p>
         </div>
-        <ArrowLink href="/contact" variant="light">Let&apos;s Build Your Brand</ArrowLink>
+        <ArrowLink href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand" variant="light">Let&apos;s Build Your Brand</ArrowLink>
       </section>
       <section className="inner-industries">
         <SectionIntro as="h2" eyebrow="Industries we work with" title="Built for different worlds." body="The audience changes. The care does not." />
