@@ -2942,3 +2942,32 @@ html.has-scroll-reveal [data-reveal].is-visible { opacity: 1; transform: transla
  .work-index-page .work-page-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
 }
 @media(prefers-reduced-motion:reduce) { .button span,.arrow-link span,.services-page .service-detail { transition: none; } }
+
+.enquiry-page { background: var(--paper); }
+.enquiry-hero { align-items: center; background: var(--charcoal); color: var(--white); display: flex; justify-content: space-between; min-height: 440px; overflow: hidden; padding: clamp(58px,7vw,96px) clamp(22px,8vw,128px); position: relative; }
+.enquiry-hero__copy { max-width: 680px; position: relative; z-index: 1; }
+.enquiry-hero__copy .eyebrow span { color: #e89959; }
+.enquiry-hero h1 { font-size: clamp(58px,8vw,108px); letter-spacing: -.05em; line-height: .86; margin: 24px 0; }
+.enquiry-hero h1 em { color: #e89959; font-family: var(--serif); font-weight: 400; }
+.enquiry-hero__copy > p:not(.eyebrow) { color: rgba(247,244,237,.75); line-height: 1.7; max-width: 440px; }
+.enquiry-hero__note { align-items: flex-start; border-top: 1px solid rgba(247,244,237,.26); display: flex; gap: 15px; margin-top: 36px; max-width: 410px; padding-top: 16px; }
+.enquiry-hero__note > span { color: #e89959; font-size: 10px; }
+.enquiry-hero__note p { color: rgba(247,244,237,.64); font-size: 12px; line-height: 1.6; margin: 0; }
+.enquiry-hero__note b { color: var(--white); font-weight: 500; }
+.enquiry-hero__orb { align-items: center; animation: process-orbit 32s linear infinite; background: #d87939; border-radius: 50%; color: var(--ink); display: flex; flex-direction: column; height: clamp(180px,24vw,300px); justify-content: center; margin-right: 5%; position: relative; transform: rotate(10deg); width: clamp(180px,24vw,300px); }
+.enquiry-hero__orb::before { border: 1px solid rgba(21,19,16,.38); border-radius: 50%; content: ""; inset: 10px; position: absolute; }
+.enquiry-hero__orb span,.enquiry-hero__orb i { font-size: 8px; font-style: normal; letter-spacing: .15em; text-transform: uppercase; }
+.enquiry-hero__orb b { font-family: var(--serif); font-size: clamp(36px,5vw,58px); font-weight: 400; line-height: .84; margin: 13px 0; text-align: center; }
+.enquiry-hero__index { bottom: 20px; color: rgba(247,244,237,.42); font-size: 8px; letter-spacing: .15em; position: absolute; right: clamp(22px,8vw,128px); }
+.enquiry-form-section { align-items: start; display: grid; gap: clamp(35px,7vw,100px); grid-template-columns: .75fr 1.25fr; margin: 0 auto; max-width: 1600px; padding: clamp(58px,8vw,108px) clamp(22px,8vw,128px); }
+.enquiry-form-intro { position: sticky; top: 120px; }
+.enquiry-form-intro h2 { font-size: clamp(38px,5vw,62px); letter-spacing: -.04em; line-height: .94; margin: 18px 0; }
+.enquiry-form-intro > p:not(.eyebrow) { color: var(--muted); line-height: 1.7; max-width: 340px; }
+.enquiry-form-intro > a { display: inline-flex; flex-direction: column; font-size: 12px; gap: 5px; margin-top: 30px; }
+.enquiry-form-intro > a b { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.enquiry-form-card { background: var(--white); box-shadow: 0 20px 60px rgba(21,19,16,.08); padding: clamp(20px,4vw,48px); }
+.enquiry-form-card .project-form { gap: 20px; }
+.enquiry-form-card .project-form .button { min-height: 60px; padding-inline: 28px; }
+@media(max-width:800px) { .enquiry-hero { min-height: 0; } .enquiry-hero__orb { margin: 0; } .enquiry-form-section { grid-template-columns: 1fr; } .enquiry-form-intro { position: static; } }
+@media(max-width:560px) { .enquiry-hero { align-items: flex-start; flex-direction: column; gap: 32px; padding-bottom: 48px; padding-top: 48px; } .enquiry-hero h1 { font-size: clamp(56px,14vw,76px); } .enquiry-hero__orb { align-self: flex-end; height: 160px; margin-right: 8px; width: 160px; } .enquiry-hero__orb b { font-size: 34px; } .enquiry-form-section { padding-top: 48px; } .enquiry-form-card { margin-inline: -6px; padding: 18px; } }
+@media(prefers-reduced-motion:reduce) { .enquiry-hero__orb { animation: none; } }
