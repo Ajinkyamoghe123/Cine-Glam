@@ -40,7 +40,7 @@ export function WorkGrid({ projects, showFilters = false, limit }: WorkGridProps
       {visibleProjects.length === 0 && <p role="status">No projects in this category yet.</p>}
       <div className="work-grid">
         {visibleProjects.map((project, index) => (
-          <a className="work-card" href={sitePath(`/work/${project.slug}`)} key={project.slug}>
+          <a className="work-card" data-reveal href={sitePath(`/work/${project.slug}`)} key={project.slug}>
             <img
               className="work-card__image"
               src={sitePath(project.image)}
