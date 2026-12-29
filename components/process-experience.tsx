@@ -12,10 +12,6 @@ export function ProcessExperience() {
 
   return (
     <section className="process-experience" aria-label="Explore our five-step process">
-      <div className="process-experience__topline">
-        <p className="eyebrow">The way we make progress</p>
-        <span>SELECT A STEP <b>↘</b></span>
-      </div>
       <div className="process-experience__layout">
         <div className="process-experience__visual" key={stage.number}>
           <div className="process-experience__orbit process-experience__orbit--one" />
@@ -37,14 +33,13 @@ export function ProcessExperience() {
           </div>
         </div>
       </div>
-      <div className="process-experience__tabs" role="tablist" aria-label="Process steps">
+      <div className="process-experience__tabs" role="group" aria-label="Choose a process step">
         {processStages.map((item, index) => (
           <button
-            aria-selected={active === index}
+            aria-pressed={active === index}
             className={active === index ? "is-active" : ""}
             key={item.number}
             onClick={() => setActive(index)}
-            role="tab"
             type="button"
           >
             <span>{item.number}</span>{item.title}<i aria-hidden="true">↗</i>
