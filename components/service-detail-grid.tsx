@@ -5,7 +5,7 @@ export function ServiceDetailGrid() {
   return (
     <div className="service-detail-grid">
       {services.map((service, index) => (
-        <article className="service-detail" id={service.slug} key={service.slug}>
+        <article className="service-detail" data-reveal id={service.slug} key={service.slug}>
           <img className="service-detail__media" src={sitePath(service.image)} alt="" width={1200} height={800} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
           <div className="service-detail__body" data-number={service.number}>
             <p className="eyebrow">{service.eyebrow}</p>
