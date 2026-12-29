@@ -23,6 +23,20 @@ export default function WorkPage() {
         </div>
         <a className="work-feature" data-reveal href={sitePath(`/work/${featured.slug}`)}>
           <img src={sitePath(featured.image)} alt={`${featured.title} featured project`} />
+          <svg className="work-feature__camera" viewBox="0 0 320 210" role="img" aria-label="An animated camera moves into position and takes the featured photograph">
+            <defs><radialGradient id="camera-glass" cx="35%" cy="28%"><stop offset="0" stopColor="#7a9aa0" /><stop offset=".4" stopColor="#283944" /><stop offset="1" stopColor="#0b1117" /></radialGradient></defs>
+            <path className="work-feature__camera-body" d="M55 60h52l17-24h74l18 24h42a18 18 0 0 1 18 18v82a18 18 0 0 1-18 18H55a18 18 0 0 1-18-18V78a18 18 0 0 1 18-18Z" />
+            <path className="work-feature__camera-top" d="M125 36h73l18 24h-108Z" />
+            <path className="work-feature__camera-grip" d="M239 80h23v76h-23Z" />
+            <circle className="work-feature__lens-ring" cx="157" cy="119" r="47" />
+            <circle className="work-feature__lens-mid" cx="157" cy="119" r="35" />
+            <circle className="work-feature__lens-glass" cx="157" cy="119" r="25" />
+            <path className="work-feature__lens-glint" d="M145 100a21 21 0 0 1 17-4" />
+            <rect className="work-feature__flash" x="222" y="70" width="24" height="12" rx="3" />
+            <circle className="work-feature__shutter" cx="212" cy="51" r="7" />
+            <rect className="work-feature__viewfinder" x="75" y="48" width="38" height="12" rx="3" />
+          </svg>
+          <span className="work-feature__flash-burst" aria-hidden="true" />
           <span className="work-feature__veil" />
           <span className="work-feature__label"><i /> Featured project / 01</span>
           <span className="work-feature__details"><span><small>{featured.meta}</small><b>{featured.title}</b></span><i aria-hidden="true">↗</i></span>
