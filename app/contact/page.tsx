@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="enquiry-page">
-      <section className="enquiry-hero">
+      <section className="enquiry-hero" data-reveal>
         <div className="enquiry-hero__copy">
           <p className="eyebrow">A good place to start <span> / PROJECT ENQUIRY</span></p>
           <h1>Let’s build<br />something <em>good.</em></h1>
@@ -20,7 +20,7 @@ export default function ContactPage() {
         <span className="enquiry-hero__index">CINEGLAM / LET’S TALK</span>
       </section>
 
-      <section className="enquiry-form-section">
+      <section className="enquiry-form-section" data-reveal>
         <div className="enquiry-form-intro">
           <p className="eyebrow">Tell us a little about it</p>
           <h2>What are you<br />looking to make happen?</h2>
