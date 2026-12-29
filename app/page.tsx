@@ -5,11 +5,9 @@ import { MotionEnhancer } from "../components/motion-enhancer";
 import { ProcessRail } from "../components/process-rail";
 import { SectionIntro } from "../components/section-intro";
 import { ServiceStrip } from "../components/service-strip";
-import { StudioFeature } from "../components/studio-feature";
 import { WorkGrid } from "../components/work-grid";
 import { industries, projects } from "../lib/content";
 
-const studioImage = "/site/studio.jpg";
 const marqueeItems = ["Brand strategy", "Social media", "Paid campaigns", "Content production", "Growth"];
 
 export default function HomePage() {
@@ -89,19 +87,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="studio-section" data-reveal>
-        <StudioFeature image={studioImage} />
-      </section>
-
       <ClientCredibility />
 
       <section className="contact-band" id="contact" aria-labelledby="contact-title" data-reveal>
         <div>
           <p className="eyebrow eyebrow--light">Start a project</p>
-          <h2 id="contact-title">Ready to grow your brand?</h2>
-          <p>Tell us your business goals and marketing requirements.</p>
+          <h2 id="contact-title">Let’s build what’s next for your brand.</h2>
+          <p>Share where you want to take your business. We’ll bring the strategy, creative and marketing to move it forward.</p>
         </div>
-        <ArrowLink href="/contact" variant="light">Let&apos;s Build Your Brand</ArrowLink>
+        <ArrowLink href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand" variant="light">Let&apos;s Build Your Brand</ArrowLink>
       </section>
     </div>
   );
