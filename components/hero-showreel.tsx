@@ -64,6 +64,14 @@ export function HeroShowreel() {
           <span className="eyebrow">One connected partner</span>
           <strong>From brand thinking to the work people see.</strong>
         </div>
+        <div className="hero-reel" aria-label="Social reel preview: brand content in motion">
+          <div className="hero-reel__top"><span><i /> NOW CUTTING</span><b>00:24</b></div>
+          <img src={sitePath("/work/business-education-01.jpg")} alt="A frame from a short-form social video" width={600} height={900} />
+          <div className="hero-reel__shade" />
+          <span className="hero-reel__play" aria-hidden="true">▶</span>
+          <div className="hero-reel__caption"><small>SHORT-FORM / SOCIAL</small><strong>Make them<br />stop scrolling.</strong></div>
+          <span className="hero-reel__progress"><i /></span>
+        </div>
       </div>
     </section>
   );
