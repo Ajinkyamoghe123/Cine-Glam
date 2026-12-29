@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ProcessPage() {
   return (
     <div className="inner-page">
-      <SectionIntro eyebrow="Our process" title="From idea to final cut." body="A connected journey for brands that need strategy, creative and growth to pull in the same direction." align="center" />
+      <SectionIntro eyebrow="Our process" title="From brand strategy to growth." body="A clear, connected process brings positioning, content, social media, advertising and production into one plan." align="center" />
       <ProcessRail />
       <section className="process-detail-list">
         {processStages.map((stage) => <article key={stage.number}><span>{stage.number}</span><h2>{stage.title}</h2><p>{stage.description}</p></article>)}
