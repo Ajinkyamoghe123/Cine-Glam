@@ -28,17 +28,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-section" id="services" aria-labelledby="services-title">
-        <div className="section-heading-row">
-          <div>
-            <p className="eyebrow">Our services</p>
-            <h2 id="services-title">Eight services. One marketing strategy.</h2>
-          </div>
-          <ArrowLink href="/services">View all services</ArrowLink>
-        </div>
-        <ServiceStrip compact />
-      </section>
-
       <section className="home-section home-section--work" id="work" aria-labelledby="work-title">
         <SectionIntro
           as="h2"
@@ -50,7 +39,18 @@ export default function HomePage() {
         <div className="work-heading-row">
           <ArrowLink href="/work" variant="light">View all work</ArrowLink>
         </div>
-        <WorkGrid projects={projects} showFilters limit={6} />
+        <WorkGrid projects={projects} limit={5} />
+      </section>
+
+      <section className="home-section" id="services" aria-labelledby="services-title">
+        <div className="section-heading-row">
+          <div>
+            <p className="eyebrow">Our services</p>
+            <h2 id="services-title">Eight services. One marketing strategy.</h2>
+          </div>
+          <ArrowLink href="/services">View all services</ArrowLink>
+        </div>
+        <ServiceStrip compact />
       </section>
 
       <section className="ecosystem-band" id="process" aria-labelledby="ecosystem-title">
