@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="inner-page">
+    <div className="inner-page services-page">
       <div className="inner-page__topline"><span>What we do</span><span>Creative ecosystem</span></div>
       <SectionIntro
         eyebrow="Our services"
