@@ -19,7 +19,7 @@ export default function WorkPage() {
       />
       <div className="work-page-heading">
         <span>Portfolio / {projects.length} projects</span>
-        <ArrowLink href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand" variant="light">Start a project</ArrowLink>
+        <ArrowLink href="/contact" variant="light">Start a project</ArrowLink>
       </div>
       <WorkGrid projects={projects} showFilters />
     </div>
