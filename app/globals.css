@@ -2772,3 +2772,34 @@ html.has-scroll-reveal [data-reveal].is-visible { opacity: 1; transform: transla
   .agency-marquee__track span:nth-child(n + 6) { display: none; }
   html.has-scroll-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
+
+/* Tighter scroll rhythm and a little more energy across the agency pages. */
+.home-section,
+.industries-section,
+.testimonials-section,
+.ecosystem-band {
+  padding-top: clamp(52px, 6vw, 88px);
+  padding-bottom: clamp(52px, 6vw, 88px);
+}
+.home-intro { padding-bottom: clamp(42px, 5vw, 68px); }
+.section-intro { padding-top: clamp(48px, 6vw, 82px); padding-bottom: clamp(34px, 4vw, 58px); }
+.ecosystem-band__intro { margin-bottom: clamp(38px, 5vw, 60px); }
+.inner-page, .case-study-page { padding-bottom: clamp(52px, 6vw, 88px); }
+.service-strip--compact .service-card { min-height: 340px; }
+.service-strip--compact .service-card__body { padding: 24px 25px 30px; }
+.service-strip--compact .service-card::after { background: linear-gradient(180deg, rgba(21,19,16,.02) 15%, rgba(21,19,16,.18) 42%, rgba(21,19,16,.96) 100%); }
+.service-strip--compact .service-card:hover .service-card__image,
+.service-strip--compact .service-card:focus-visible .service-card__image { transform: scale(1.055); }
+.service-strip--compact .service-card h3 { max-width: 320px; }
+.service-strip--compact .service-card__body p { max-width: 330px; }
+.work-page-heading { margin-bottom: 20px; }
+.work-grid { gap: 16px; }
+.work-card { border-radius: 3px; }
+.work-card__veil { background: linear-gradient(180deg, transparent 30%, rgba(20,18,16,.82)); }
+.work-card:hover .work-card__image, .work-card:focus-visible .work-card__image { transform: scale(1.045); }
+.custom-requirement { margin-top: clamp(58px, 7vw, 96px); }
+@media (max-width: 700px) {
+  .home-section, .industries-section, .testimonials-section, .ecosystem-band { padding-top: 48px; padding-bottom: 48px; }
+  .section-intro { padding-top: 46px; padding-bottom: 32px; }
+  .service-strip--compact .service-card { min-height: 290px; }
+}
