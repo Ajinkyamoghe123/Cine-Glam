@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <section className="project-page__details" aria-label="Project details">
         <div><span>Client</span><strong>{project.client}</strong></div>
         <div><span>Focus</span><strong>{project.categories.join(" / ")}</strong></div>
-        <div><span>Next</span><ArrowLink href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand">Let&apos;s Build Your Brand</ArrowLink></div>
+        <div><span>Next</span><ArrowLink href="/contact">Let&apos;s Build Your Brand</ArrowLink></div>
       </section>
     </div>
   );
