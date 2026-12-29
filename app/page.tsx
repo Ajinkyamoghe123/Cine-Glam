@@ -1,6 +1,7 @@
 import { ClientCredibility } from "../components/client-credibility";
 import { ArrowLink } from "../components/arrow-link";
 import { HeroShowreel } from "../components/hero-showreel";
+import { MotionEnhancer } from "../components/motion-enhancer";
 import { ProcessRail } from "../components/process-rail";
 import { SectionIntro } from "../components/section-intro";
 import { ServiceStrip } from "../components/service-strip";
@@ -8,15 +9,23 @@ import { StudioFeature } from "../components/studio-feature";
 import { WorkGrid } from "../components/work-grid";
 import { industries, projects } from "../lib/content";
 
-const showreelImage = "/site/home-hero.jpg";
 const studioImage = "/site/studio.jpg";
+const marqueeItems = ["Brand strategy", "Social media", "Paid campaigns", "Content production", "Growth"];
 
 export default function HomePage() {
   return (
     <div className="site-shell">
-      <HeroShowreel showreelImage={showreelImage} />
+      <MotionEnhancer />
+      <HeroShowreel />
+      <div className="agency-marquee" aria-label="Brand strategy, social media, paid campaigns, content production, and growth">
+        <div className="agency-marquee__track" aria-hidden="true">
+          {[...marqueeItems, ...marqueeItems].map((item, index) => (
+            <span key={`${item}-${index}`}>{item}<b>✳</b></span>
+          ))}
+        </div>
+      </div>
 
-      <section className="home-intro" id="about">
+      <section className="home-intro" id="about" data-reveal>
         <SectionIntro
           as="h2"
           eyebrow="A connected marketing partner"
@@ -28,13 +37,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-section home-section--work" id="work" aria-labelledby="work-title">
+      <section className="home-section" id="services" aria-labelledby="services-title" data-reveal>
+        <div className="section-heading-row">
+          <div>
+            <p className="eyebrow">A connected growth team</p>
+            <h2 id="services-title">Every part of your brand, moving together.</h2>
+          </div>
+          <ArrowLink href="/services">View all services</ArrowLink>
+        </div>
+        <ServiceStrip compact />
+      </section>
+
+      <section className="home-section home-section--work" id="work" aria-labelledby="work-title" data-reveal>
         <SectionIntro
           as="h2"
           eyebrow="Our portfolio"
           title="Selected Work"
           id="work-title"
-          body="Explore the creative objectives and deliverables behind projects across hospitality, fashion, food, education and more."
+          body="A selection of brand campaigns, social content, photography and films made for businesses across industries."
         />
         <div className="work-heading-row">
           <ArrowLink href="/work" variant="light">View all work</ArrowLink>
@@ -42,27 +62,16 @@ export default function HomePage() {
         <WorkGrid projects={projects} limit={5} />
       </section>
 
-      <section className="home-section" id="services" aria-labelledby="services-title">
-        <div className="section-heading-row">
-          <div>
-            <p className="eyebrow">Our services</p>
-            <h2 id="services-title">Eight services. One marketing strategy.</h2>
-          </div>
-          <ArrowLink href="/services">View all services</ArrowLink>
-        </div>
-        <ServiceStrip compact />
-      </section>
-
-      <section className="ecosystem-band" id="process" aria-labelledby="ecosystem-title">
+      <section className="ecosystem-band" id="process" aria-labelledby="ecosystem-title" data-reveal>
         <div className="ecosystem-band__intro">
           <p className="eyebrow">Our process</p>
           <h2 id="ecosystem-title">One brand. One team. One creative ecosystem.</h2>
-          <p>Strategy → Branding → Content → Production → Editing → Marketing → Growth.</p>
+          <p>Understand → Position → Create → Activate → Improve.</p>
         </div>
         <ProcessRail />
       </section>
 
-      <section className="industries-section" aria-labelledby="industries-title">
+      <section className="industries-section" aria-labelledby="industries-title" data-reveal>
         <SectionIntro
           as="h2"
           eyebrow="Industries we serve"
@@ -80,13 +89,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="studio-section">
+      <section className="studio-section" data-reveal>
         <StudioFeature image={studioImage} />
       </section>
 
       <ClientCredibility />
 
-      <section className="contact-band" id="contact" aria-labelledby="contact-title">
+      <section className="contact-band" id="contact" aria-labelledby="contact-title" data-reveal>
         <div>
           <p className="eyebrow eyebrow--light">Start a project</p>
           <h2 id="contact-title">Ready to grow your brand?</h2>
