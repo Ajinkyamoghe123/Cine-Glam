@@ -34,8 +34,8 @@ export function HeroShowreel() {
           We help businesses build a clear brand, show up consistently, and reach the right people through social, advertising, photography and video.
         </p>
         <div className="hero__actions agency-hero__actions">
-          <a className="button button--ink" href={sitePath("/contact")}>
-            Let&apos;s Grow Your Brand <span aria-hidden="true">→</span>
+          <a className="button button--ink" href="mailto:ajinkyamoghe2@gmail.com?subject=Let%E2%80%99s%20build%20my%20brand">
+            Let&apos;s Build Your Brand <span aria-hidden="true">→</span>
           </a>
           <a className="button button--outline-ink" href={sitePath("/work")}>
             See Our Work <span aria-hidden="true">↗</span>
