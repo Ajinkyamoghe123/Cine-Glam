@@ -21,10 +21,10 @@ export default function WorkPage() {
           <h1>Different brands.<br /><em>Distinct points of view.</em></h1>
           <div><p>A mix of strategy, content and production shaped around what each brand needs to say.</p><a className="button button--light" href="/contact">Have a project in mind? <span aria-hidden="true">↗</span></a></div>
         </div>
-        <a className="work-feature" href={sitePath(`/work/${featured.slug}`)}>
+        <a className="work-feature" data-reveal href={sitePath(`/work/${featured.slug}`)}>
           <img src={sitePath(featured.image)} alt={`${featured.title} featured project`} />
           <span className="work-feature__veil" />
-          <span className="work-feature__label">Featured project / 01</span>
+          <span className="work-feature__label"><i /> Featured project / 01</span>
           <span className="work-feature__details"><span><small>{featured.meta}</small><b>{featured.title}</b></span><i aria-hidden="true">↗</i></span>
         </a>
       </header>
