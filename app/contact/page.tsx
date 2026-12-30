@@ -12,8 +12,8 @@ export default function ContactPage() {
       <section className="enquiry-hero" data-reveal>
         <div className="enquiry-hero__copy">
           <p className="eyebrow">A good place to start <span> / PROJECT ENQUIRY</span></p>
-          <h1>Let’s build<br />something <em>good.</em></h1>
-          <p>Tell us where your business is headed. We’ll help you find the right mix of brand, creative and marketing to get there.</p>
+          <h1>Ready to be<br /><em>talked about?</em></h1>
+          <p>Tell us what you’re building and where you want to take it. We’ll find the right first move together.</p>
           <div className="enquiry-hero__note"><span>01</span><p>No pressure. No perfect brief needed.<br /><b>Just tell us what you’re thinking.</b></p></div>
         </div>
         <div className="enquiry-hero__orb" aria-hidden="true"><span>YOUR NEXT</span><b>big<br />move</b><i>starts here ↘</i></div>
@@ -23,8 +23,8 @@ export default function ContactPage() {
       <section className="enquiry-form-section" data-reveal>
         <div className="enquiry-form-intro">
           <p className="eyebrow">Tell us a little about it</p>
-          <h2>What are you<br />looking to make happen?</h2>
-          <p>Share a few details and we’ll get back to you to talk through the best next step.</p>
+          <h2>Give us the<br />starting point.</h2>
+          <p>Four quick details are enough to get the conversation started.</p>
           <a href="mailto:ajinkyamoghe2@gmail.com">Rather email us? <b>ajinkyamoghe2@gmail.com ↗</b></a>
         </div>
         <div className="enquiry-form-card"><ProjectForm /></div>
