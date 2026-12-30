@@ -336,21 +336,23 @@ export const workFilters = [
 ] as const;
 
 export const industries: readonly Industry[] = [
-  { name: "Food & Hospitality", mark: "FH" },
-  { name: "Jewellery & Fashion", mark: "JF" },
-  { name: "Businesses & Startups", mark: "BS" },
+  { name: "Hotels & Resorts", mark: "HR" },
   { name: "Real Estate", mark: "RE" },
-  { name: "Fitness & Lifestyle", mark: "FL" },
-  { name: "Entertainment", mark: "EN" },
-  { name: "Creators & Influencers", mark: "CI" },
-  { name: "Automotive", mark: "AU" },
-  { name: "Events & Experiences", mark: "EE" },
+  { name: "Healthcare", mark: "HC" },
+  { name: "Malls & Retail", mark: "MR" },
+  { name: "Corporate", mark: "CO" },
+  { name: "Lifestyle", mark: "LI" },
+  { name: "Universities", mark: "UN" },
+  { name: "Events", mark: "EV" },
 ];
 
 export const processStages: readonly ProcessStage[] = [
-  { number: "01", title: "Understand", description: "Get clear on your audience, goals and the opportunity in front of you." },
-  { number: "02", title: "Position", description: "Shape a distinctive brand, offer and point of view people can remember." },
-  { number: "03", title: "Create", description: "Build the identity, content, photography and video your brand needs." },
-  { number: "04", title: "Activate", description: "Connect social, creators and paid campaigns to reach the right people." },
-  { number: "05", title: "Improve", description: "Learn from performance and use it to make the next move stronger." },
+  { number: "01", title: "Discovery", description: "Understand your business, audience, goals and what success should look like." },
+  { number: "02", title: "Brand Audit", description: "Review your current identity and digital presence to find strengths and gaps." },
+  { number: "03", title: "Competitor Intel", description: "Study three to five relevant competitors and find where your brand can stand apart." },
+  { number: "04", title: "Custom Roadmap", description: "Set the priorities, creative direction, channels and timing around your goals." },
+  { number: "05", title: "Proposal & Scope", description: "Agree on deliverables, responsibilities, timeline and budget before work begins." },
+  { number: "06", title: "Create & Launch", description: "Build and launch the content, production, ads and campaigns in the plan." },
+  { number: "07", title: "Track & Optimise", description: "Monitor performance, learn what is working and improve the next move." },
+  { number: "08", title: "Review & Scale", description: "Review the month, share what we learned and plan the next stage of growth." },
 ];
