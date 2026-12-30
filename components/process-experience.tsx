@@ -3,15 +3,15 @@
 import { useState } from "react";
 import { processStages } from "../lib/content";
 
-const stageLabels = ["Get clear", "Find your place", "Bring it to life", "Make it move", "Keep getting better"];
-const stageMarks = ["◎", "✳", "✦", "↗", "∞"];
+const stageLabels = ["Start with the why", "See the whole picture", "Know the landscape", "Set a clear direction", "Make a shared plan", "Bring it into the world", "Learn and adjust", "Build on what works"] ;
+const stageMarks = ["◎", "◉", "⌕", "✳", "▤", "✦", "↗", "∞"];
 
 export function ProcessExperience() {
   const [active, setActive] = useState(0);
   const stage = processStages[active];
 
   return (
-    <section className="process-experience" aria-label="Explore our five-step process">
+    <section className="process-experience" aria-label="Explore our eight-step process">
       <div className="process-experience__layout">
         <div className="process-experience__visual" key={stage.number}>
           <div className="process-experience__orbit process-experience__orbit--one" />
@@ -28,7 +28,7 @@ export function ProcessExperience() {
           <p>{stage.description}</p>
           <div className="process-experience__controls">
             <button type="button" aria-label="Previous step" onClick={() => setActive((active + processStages.length - 1) % processStages.length)}>←</button>
-            <span>{stage.number} <i>/ 05</i></span>
+            <span>{stage.number} <i>/ 08</i></span>
             <button type="button" aria-label="Next step" onClick={() => setActive((active + 1) % processStages.length)}>→</button>
           </div>
         </div>
