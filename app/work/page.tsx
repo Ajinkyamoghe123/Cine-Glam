@@ -44,7 +44,7 @@ export default function WorkPage() {
       </header>
       <section className="work-index-list" aria-labelledby="all-work-title">
         <div className="work-index-list__heading"><div><p className="eyebrow">The full collection</p><h2 id="all-work-title">Explore the work.</h2></div><span>Filter by craft, category or curiosity.</span></div>
-        <WorkGrid projects={projects} showFilters />
+        <WorkGrid projects={projects.filter((project) => project.featured)} showFilters />
       </section>
       <section className="work-index-cta"><p className="eyebrow eyebrow--light">Have a good one in mind?</p><h2>Let’s make it<br /><em>happen.</em></h2><ArrowLink href="/contact" variant="light">Start a project</ArrowLink></section>
     </div>
