@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLink } from "../../../components/arrow-link";
 import { LazyFilmPlayer } from "../../../components/lazy-film-player";
-import { projectStories } from "../../../lib/project-stories";
 import { projects } from "../../../lib/content";
 import { sitePath } from "../../../lib/site";
 
@@ -27,11 +26,10 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = projects.find((entry) => entry.slug === slug);
-  const galleryImages = project?.gallery ?? (project ? [project.image] : []);
-  const videos = project?.videos ?? (project?.embedUrl ? [{ label: project.sourceLabel ?? "Selected film", embedUrl: project.embedUrl }] : []);
+  const galleryImages = (project?.gallery ?? (project ? [project.image] : [])).slice(0, 4);
+  const videos = (project?.videos ?? (project?.embedUrl ? [{ label: project.sourceLabel ?? "Selected film", embedUrl: project.embedUrl }] : [])).slice(0, 1);
 
   if (!project) notFound();
-  const story = projectStories[project.slug];
 
   return (
     <div className="project-page">
@@ -57,19 +55,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="project-story" aria-labelledby="project-story-title">
+      <section className="project-story project-story--short" aria-labelledby="project-story-title">
         <div className="project-story__heading">
-          <p className="eyebrow">Case study</p>
-          <h2 id="project-story-title">The business behind the work.</h2>
-          <p>The creative objective and approach below describe the portfolio work, rather than a confirmed client brief.</p>
+          <p className="eyebrow">The brief</p>
+          <h2 id="project-story-title">A clear idea, brought to life.</h2>
+          <p>{project.summary}</p>
         </div>
-        <dl className="project-story__grid">
-          <div><dt>Client</dt><dd>{project.client}</dd></div>
-          <div><dt>Challenge / creative objective</dt><dd>{story?.challenge ?? project.summary}</dd></div>
-          <div><dt>Our strategy / creative approach</dt><dd>{story?.strategy ?? project.summary}</dd></div>
-          <div><dt>Services delivered</dt><dd><ul>{(story?.services ?? project.categories).map((service) => <li key={service}>{service}</li>)}</ul></dd></div>
-          <div className="project-story__outcome"><dt>Final outcome</dt><dd>{story?.approvedOutcome ?? `The portfolio includes ${[videos.length ? `${videos.length} ${videos.length === 1 ? "film" : "films"}` : "", galleryImages.length ? `${galleryImages.length} selected ${galleryImages.length === 1 ? "image" : "images"}` : ""].filter(Boolean).join(" and ")}. Client-approved business impact metrics have not been provided.`}</dd></div>
-        </dl>
+        <dl className="project-story__grid"><div><dt>Brand</dt><dd>{project.client}</dd></div><div><dt>What we made</dt><dd>{project.categories.join(" · ")}</dd></div></dl>
       </section>
 
       {videos.length > 0 ? (
