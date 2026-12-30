@@ -1,4 +1,5 @@
 import { ClientCredibility } from "../components/client-credibility";
+import { EcosystemWheel } from "../components/ecosystem-wheel";
 import { ArrowLink } from "../components/arrow-link";
 import { HeroShowreel } from "../components/hero-showreel";
 import { ProcessRail } from "../components/process-rail";
@@ -7,13 +8,13 @@ import { ServiceStrip } from "../components/service-strip";
 import { WorkGrid } from "../components/work-grid";
 import { industries, projects } from "../lib/content";
 
-const marqueeItems = ["Brand strategy", "Social media", "Paid campaigns", "Content production", "Growth"];
+const marqueeItems = ["360° Branding", "Strategy", "Creative Production", "Paid Media", "Influencers & PR", "Web & SEO", "Zero Chasing · Pure Impact"];
 
 export default function HomePage() {
   return (
     <div className="site-shell">
       <HeroShowreel />
-      <div className="agency-marquee" aria-label="Brand strategy, social media, paid campaigns, content production, and growth">
+      <div className="agency-marquee" aria-label="360-degree branding, strategy, creative production, paid media, influencers and PR, web and SEO">
         <div className="agency-marquee__track" aria-hidden="true">
           {[...marqueeItems, ...marqueeItems].map((item, index) => (
             <span key={`${item}-${index}`}>{item}<b>✳</b></span>
@@ -25,8 +26,8 @@ export default function HomePage() {
         <SectionIntro
           as="h2"
           eyebrow="A connected marketing partner"
-          title="One partner for every stage of your brand."
-          body="From defining your identity to reaching customers and measuring what works, we connect the strategy, creative and execution your business needs."
+          title="Your complete partner for brand growth."
+          body="Strategy, creative and marketing work together here—from the first idea to the next stage of growth."
         />
         <div className="agency-pillars" aria-label="Our core capabilities">
           {["Brand Building", "Creative Production", "Digital Growth", "Influencer Marketing"].map((pillar) => <span key={pillar}>{pillar}</span>)}
@@ -42,6 +43,7 @@ export default function HomePage() {
           <ArrowLink href="/services">View all services</ArrowLink>
         </div>
         <ServiceStrip compact />
+        <EcosystemWheel />
       </section>
 
       <section className="home-section home-section--work" id="work" aria-labelledby="work-title" data-reveal>
@@ -62,7 +64,7 @@ export default function HomePage() {
         <div className="ecosystem-band__intro">
           <p className="eyebrow">Our process</p>
           <h2 id="ecosystem-title">One brand. One team. One creative ecosystem.</h2>
-          <p>Understand → Position → Create → Activate → Improve.</p>
+          <p>Discovery → Audit → Roadmap → Launch → Optimise → Scale.</p>
         </div>
         <ProcessRail />
       </section>
